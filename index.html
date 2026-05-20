@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SayHi! - Assistente AI Intelligente</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo"><span class="logo-icon">◆</span> SayHi<span class="logo-exclaim">!</span></div>
+            <div id="status-container">
+                <span id="status-dot"></span>
+                <span id="status-text">Caricamento IA...</span>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-target="chat-section">💬 Chat</button>
+            <button class="nav-btn" data-target="quiz-section">🎯 Quiz</button>
+        </nav>
+
+        <main>
+            <!-- Sezione Chat -->
+            <section id="chat-section" class="content-section active">
+                <div class="grid-container">
+                    <!-- Pannello Contesto (Sinistra) -->
+                    <div class="context-panel">
+                        <h3>📚 Contesto</h3>
+                        <div class="file-upload">
+                            <label for="file-input" class="btn-secondary">📄 Carica .txt</label>
+                            <input type="file" id="file-input" accept=".txt">
+                            <span id="file-name">Nessun file</span>
+                        </div>
+                        <textarea id="context-area" placeholder="Incolla il testo o carica un file..."></textarea>
+                        <div class="actions">
+                            <button id="btn-summarize" class="btn-secondary">📋 Riassumi</button>
+                        </div>
+                        <div id="summary-box" class="info-box hidden">
+                            <h4>✨ Riassunto:</h4>
+                            <p id="summary-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- Pannello Chat (Destra) -->
+                    <div class="chat-panel">
+                        <h3>🤖 Domanda</h3>
+                        
+                        <!-- Selettore Modalità -->
+                        <div class="mode-selector">
+                            <label>Modalità:</label>
+                            <select id="question-mode">
+                                <option value="context">📖 Sul Contesto</option>
+                                <option value="free">🌐 Libera</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" id="question-input" placeholder="Fai una domanda...">
+                            <button id="btn-send" class="btn-primary" disabled>Invia →</button>
+                        </div>
+
+                        <div id="answer-box" class="info-box hidden">
+                            <h4>💡 Risposta:</h4>
+                            <p id="answer-text"></p>
+                            <div class="pertinence-indicator">
+                                <span class="pert-label">Affidabilità:</span>
+                                <div class="pert-badges">
+                                    <span id="pert-badge" class="badge"></span>
+                                    <span id="pert-score" class="score-text"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history">
+                            <h4>📜 Cronologia</h4>
+                            <div id="history-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sezione Quiz -->
+            <section id="quiz-section" class="content-section">
+                <div class="quiz-container">
+                    <h3>🎯 Mettiti alla Prova!</h3>
+                    <p>Il bot genererà domande dal tuo contesto. Inserisci un testo nella sezione Chat prima di iniziare.</p>
+                    <button id="btn-start-quiz" class="btn-primary">⚡ Inizia Quiz</button>
+                    
+                    <div id="quiz-area" class="hidden">
+                        <div class="quiz-progress">
+                            <span id="quiz-counter"></span>
+                            <div class="progress-bar"><div id="progress-fill"></div></div>
+                        </div>
+                        <div id="quiz-question" class="quiz-question-box"></div>
+                        <input type="text" id="quiz-input" placeholder="Scrivi la parola mancante...">
+                        <button id="btn-check-quiz" class="btn-primary">Controlla</button>
+                        <div id="quiz-feedback" class="hidden"></div>
+                        <div id="quiz-score" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="index.js"></script>
+</body>
+</html>
